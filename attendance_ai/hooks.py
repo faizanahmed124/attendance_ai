@@ -1,20 +1,13 @@
 app_name = "attendance_ai"
-app_title = "Attendance Ai"
-app_publisher = "Faizan Ahmed"
-app_description = "AI-powered attendance checker and validator"
+app_title = "attendance_ai"
+app_publisher = "Faizan"
+app_description = "AI Attendance"
 app_email = "Faizanahmed1295@gmail.com"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-scheduler_events = {
-    "cron": {
-        "30 14 * * *": [
-            "attendance_ai.utils.bulk_processor.process_previous_day_attendance"
-        ]
-    }
-}
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
@@ -22,7 +15,7 @@ scheduler_events = {
 # 	{
 # 		"name": "attendance_ai",
 # 		"logo": "/assets/attendance_ai/logo.png",
-# 		"title": "Attendance Ai",
+# 		"title": "attendance_ai",
 # 		"route": "/attendance_ai",
 # 		"has_permission": "attendance_ai.api.permission.has_app_permission"
 # 	}

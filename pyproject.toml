@@ -1,9 +1,9 @@
 [project]
 name = "attendance_ai"
 authors = [
-    { name = "Faizan Ahmed", email = "Faizanahmed1295@gmail.com"}
+    { name = "Faizan", email = "Faizanahmed1295@gmail.com"}
 ]
-description = "AI-powered attendance checker and validator"
+description = "AI Attendance"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]

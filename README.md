@@ -1,6 +1,6 @@
-### Attendance Ai
+### attendance_ai
 
-AI-powered attendance checker and validator
+AI Attendance
 
 ### Installation
 
