@@ -247,3 +247,12 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Attendance forecast: refresh weather + models once a day (early morning)
+scheduler_events = {
+	"cron": {
+		"30 2 * * *": ["attendance_ai.forecast.api.daily_refresh"],
+	}
+}
+
+after_migrate = ["attendance_ai.forecast.setup.install"]

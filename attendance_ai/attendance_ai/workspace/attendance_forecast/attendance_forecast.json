@@ -1,0 +1,88 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Attendance Forecast \\u2014 Lahore weather based</b></span>\", \"col\": 12}}, {\"id\": \"n0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Present (next day)\", \"col\": 4}}, {\"id\": \"n1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Absent (next day)\", \"col\": 4}}, {\"id\": \"n2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Late (next day)\", \"col\": 4}}, {\"id\": \"n3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Scheduled Staff\", \"col\": 4}}, {\"id\": \"n4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Typical Error (people)\", \"col\": 4}}, {\"id\": \"b1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Attendance Forecast Dashboard\", \"col\": 12}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Source data</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claim\", \"col\": 3}}]",
+ "creation": "2026-12-22 11:06:26.272810",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Attendance Forecast Dashboard",
+   "label": "Attendance Forecast Dashboard"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "chart",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Attendance Forecast",
+ "links": [],
+ "modified": "2026-12-22 11:06:26.272810",
+ "modified_by": "Administrator",
+ "module": "Attendance Ai",
+ "name": "Attendance Forecast",
+ "number_cards": [
+  {
+   "label": "Forecast: Present (next day)",
+   "number_card_name": "Forecast: Present (next day)"
+  },
+  {
+   "label": "Forecast: Absent (next day)",
+   "number_card_name": "Forecast: Absent (next day)"
+  },
+  {
+   "label": "Forecast: Late (next day)",
+   "number_card_name": "Forecast: Late (next day)"
+  },
+  {
+   "label": "Forecast: Scheduled Staff",
+   "number_card_name": "Forecast: Scheduled Staff"
+  },
+  {
+   "label": "Forecast: Typical Error (people)",
+   "number_card_name": "Forecast: Typical Error (people)"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "HR User"
+  }
+ ],
+ "sequence_id": 1.5,
+ "shortcuts": [
+  {
+   "doc_view": "List",
+   "label": "Attendance",
+   "link_to": "Attendance",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Employee Checkin",
+   "link_to": "Employee Checkin",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Leave Application",
+   "link_to": "Leave Application",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Expense Claim",
+   "link_to": "Expense Claim",
+   "type": "DocType"
+  }
+ ],
+ "title": "Attendance Forecast"
+}
