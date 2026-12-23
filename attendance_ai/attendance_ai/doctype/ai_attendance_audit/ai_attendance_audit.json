@@ -18,7 +18,8 @@
    "fieldtype": "Date",
    "reqd": 1,
    "unique": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "read_only_depends_on": "eval:!doc.__islocal"
   },
   {
    "fieldname": "result",
@@ -26,7 +27,8 @@
    "fieldtype": "Select",
    "options": "Running\nAll Clear\nFlags Found\nFailed",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "read_only": 1
   },
   {
    "fieldname": "cb1",

@@ -67,53 +67,6 @@ def refresh_forecast():
 	return {"queued": True, "message": _("Forecast refresh started. It takes about 2 minutes; reload this dashboard afterwards.")}
 
 
-# ---- Number Card methods (Workspace) -------------------------------------------------------
-def _next_row():
-	d = _load()
-	if not d:
-		return None, None
-	rows = d["scopes"]["ALL"]["forecast"]
-	return d, next((r for r in rows if r["scheduled"] > 0), rows[0])
-
-
-def _card(key, fmt="Int"):
-	_check()
-	d, r = _next_row()
-	if not d:
-		return {"value": 0, "fieldtype": "Int"}
-	return {"value": round(r[key]) if key in r else 0, "fieldtype": fmt}
-
-
-@frappe.whitelist()
-def card_present(filters=None):
-	return _card("present")
-
-
-@frappe.whitelist()
-def card_absent(filters=None):
-	return _card("absent")
-
-
-@frappe.whitelist()
-def card_late(filters=None):
-	return _card("late")
-
-
-@frappe.whitelist()
-def card_scheduled(filters=None):
-	return _card("scheduled")
-
-
-@frappe.whitelist()
-def card_accuracy(filters=None):
-	"""Typical +/- error of the 'present' forecast, in people per day."""
-	_check()
-	d = _load()
-	if not d:
-		return {"value": 0, "fieldtype": "Int"}
-	return {"value": round(d["scopes"]["ALL"]["backtest"]["present"]["mae_persons"]), "fieldtype": "Int"}
-
-
 @frappe.whitelist()
 def export_csv(scope="ALL"):
 	_check()

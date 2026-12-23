@@ -69,22 +69,46 @@ def test_policy(policy, date):
 	return head + (f"<ul>{sample}</ul>" if sample else "")
 
 
-def _latest():
-	return frappe.db.get_value("AI Attendance Audit", {}, ["name", "audit_date", "result", "flags_total", "records_audited"], order_by="audit_date desc", as_dict=True)
-
-
 @frappe.whitelist()
-def card_open_flags(filters=None):
-	_check()
-	a = _latest()
-	if not a:
-		return {"value": 0, "fieldtype": "Int"}
-	n = frappe.db.count("AI Attendance Flag", {"parent": a.name, "resolution": "Open"})
-	return {"value": n, "fieldtype": "Int", "route": ["Form", "AI Attendance Audit", a.name]}
+def get_dashboard(days=30):
+	"""Everything the AI Audit Center dashboard shows, in one call."""
+	if not {"System Manager", "HR Manager", "HR User"} & set(frappe.get_roles()):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe.utils import add_days, getdate
 
+	days = max(7, min(int(days or 30), 180))
+	since = add_days(getdate(), -days)
+	audits = frappe.get_all("AI Attendance Audit", filters={"audit_date": [">=", since]}, order_by="audit_date asc",
+		fields=["name", "audit_date", "result", "flags_total", "high_flags", "agent1_flags", "agent2_flags", "records_audited", "policies_checked", "run_finished", "summary"])
+	series = [{"date": str(a.audit_date), "flags": a.flags_total or 0, "high": a.high_flags or 0, "a1": a.agent1_flags or 0,
+		"a2": a.agent2_flags or 0, "records": a.records_audited or 0} for a in audits]
+	latest = audits[-1] if audits else None
 
-@frappe.whitelist()
-def card_audited_records(filters=None):
-	_check()
-	a = _latest()
-	return {"value": a.records_audited if a else 0, "fieldtype": "Int", "route": ["Form", "AI Attendance Audit", a.name] if a else None}
+	def grouped(field, limit=10):
+		rows = frappe.db.sql(
+			f"""SELECT COALESCE(NULLIF(f.{field}, ''), 'Unassigned') k, COUNT(*) n FROM `tabAI Attendance Flag` f
+			JOIN `tabAI Attendance Audit` a ON a.name = f.parent WHERE a.audit_date >= %s GROUP BY k ORDER BY n DESC LIMIT {limit}""", (since,))
+		return [{"label": r[0], "value": r[1]} for r in rows]
+
+	needs = frappe.db.sql(
+		"""SELECT f.employee, f.employee_name, f.department, f.severity, f.issue, f.suggested_status, f.agent, f.policy, f.attendance,
+			f.attendance_date, f.action_type, a.name AS audit FROM `tabAI Attendance Flag` f JOIN `tabAI Attendance Audit` a ON a.name = f.parent
+		WHERE a.audit_date >= %s AND f.resolution = 'Open'
+		ORDER BY FIELD(f.severity, 'High', 'Medium', 'Low'), a.audit_date DESC LIMIT 15""", (since,), as_dict=True)
+	for n in needs:
+		n["attendance_date"] = str(n["attendance_date"]) if n["attendance_date"] else None
+
+	res = {r["label"]: r["value"] for r in grouped("resolution")}
+	total = sum(res.values())
+	policies = frappe.get_all("AI Attendance Policy", fields=["name", "enabled", "severity", "category", "last_flags", "rule_type"], order_by="enabled desc, name asc")
+	return {
+		"days": days,
+		"latest": None if not latest else {**{k: latest[k] for k in ("name", "result", "flags_total", "high_flags", "agent1_flags", "agent2_flags", "records_audited", "policies_checked", "summary")},
+			"date": str(latest.audit_date), "run_finished": str(latest.run_finished or "")},
+		"previous_flags": audits[-2].flags_total if len(audits) > 1 else None,
+		"series": series,
+		"by_policy": grouped("policy"), "by_severity": grouped("severity"), "by_department": grouped("department", 8),
+		"by_resolution": grouped("resolution"), "by_agent": grouped("agent"),
+		"resolved_pct": round(100 * (res.get("Fixed", 0) + res.get("Dismissed", 0)) / total) if total else None,
+		"needs_review": needs, "policies": policies,
+	}

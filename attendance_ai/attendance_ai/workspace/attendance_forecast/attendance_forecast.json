@@ -1,44 +1,15 @@
 {
- "charts": [
-  {
-   "chart_name": "Forecast: Present vs Absent (next days)",
-   "label": "Forecast: Present vs Absent (next days)"
-  },
-  {
-   "chart_name": "Forecast: Late Arrivals & Early Exits",
-   "label": "Forecast: Late Arrivals & Early Exits"
-  },
-  {
-   "chart_name": "Forecast: Weather (Lahore)",
-   "label": "Forecast: Weather (Lahore)"
-  },
-  {
-   "chart_name": "Forecast: Air Quality (AQI)",
-   "label": "Forecast: Air Quality (AQI)"
-  },
-  {
-   "chart_name": "Forecast: Overtime Hours",
-   "label": "Forecast: Overtime Hours"
-  },
-  {
-   "chart_name": "Forecast: Scheduled Staff vs Off/Holiday",
-   "label": "Forecast: Scheduled Staff vs Off/Holiday"
-  },
-  {
-   "chart_name": "Forecast: Model Accuracy vs Baseline",
-   "label": "Forecast: Model Accuracy vs Baseline"
-  },
-  {
-   "chart_name": "Forecast: Weather Impact (people/day)",
-   "label": "Forecast: Weather Impact (people/day)"
-  }
- ],
- "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Attendance Forecast \\u2014 Lahore weather based</b></span>\", \"col\": 12}}, {\"id\": \"n0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Present (next day)\", \"col\": 4}}, {\"id\": \"n1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Absent (next day)\", \"col\": 4}}, {\"id\": \"n2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Late (next day)\", \"col\": 4}}, {\"id\": \"n3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Scheduled Staff\", \"col\": 4}}, {\"id\": \"n4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Forecast: Typical Error (people)\", \"col\": 4}}, {\"id\": \"b1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Attendance Forecast Dashboard\", \"col\": 12}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Forecast dashboard</b></span>\", \"col\": 12}}, {\"id\": \"c0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Present vs Absent (next days)\", \"col\": 6}}, {\"id\": \"c1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Late Arrivals & Early Exits\", \"col\": 6}}, {\"id\": \"c2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Weather (Lahore)\", \"col\": 6}}, {\"id\": \"c3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Air Quality (AQI)\", \"col\": 6}}, {\"id\": \"c4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Overtime Hours\", \"col\": 6}}, {\"id\": \"c5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Scheduled Staff vs Off/Holiday\", \"col\": 6}}, {\"id\": \"c6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Model Accuracy vs Baseline\", \"col\": 6}}, {\"id\": \"c7\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Forecast: Weather Impact (people/day)\", \"col\": 6}}, {\"id\": \"h3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Source data</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claim\", \"col\": 3}}]",
+ "charts": [],
+ "content": "[{\"id\": \"b0\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Attendance Forecast Outlook\", \"col\": 12}}, {\"id\": \"b1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Attendance Forecast Details\", \"col\": 12}}, {\"id\": \"hs\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claim\", \"col\": 3}}]",
  "creation": "2026-12-22 11:06:26.272810",
  "custom_blocks": [
   {
-   "custom_block_name": "Attendance Forecast Dashboard",
-   "label": "Attendance Forecast Dashboard"
+   "custom_block_name": "Attendance Forecast Outlook",
+   "label": "Attendance Forecast Outlook"
+  },
+  {
+   "custom_block_name": "Attendance Forecast Details",
+   "label": "Attendance Forecast Details"
   }
  ],
  "docstatus": 0,
@@ -50,32 +21,11 @@
  "is_hidden": 0,
  "label": "Attendance Forecast",
  "links": [],
- "modified": "2026-12-23 13:13:01.576108",
+ "modified": "2026-12-23 13:24:22.112875",
  "modified_by": "Administrator",
  "module": "Attendance Ai",
  "name": "Attendance Forecast",
- "number_cards": [
-  {
-   "label": "Forecast: Present (next day)",
-   "number_card_name": "Forecast: Present (next day)"
-  },
-  {
-   "label": "Forecast: Absent (next day)",
-   "number_card_name": "Forecast: Absent (next day)"
-  },
-  {
-   "label": "Forecast: Late (next day)",
-   "number_card_name": "Forecast: Late (next day)"
-  },
-  {
-   "label": "Forecast: Scheduled Staff",
-   "number_card_name": "Forecast: Scheduled Staff"
-  },
-  {
-   "label": "Forecast: Typical Error (people)",
-   "number_card_name": "Forecast: Typical Error (people)"
-  }
- ],
+ "number_cards": [],
  "owner": "Administrator",
  "public": 1,
  "quick_lists": [],
