@@ -99,9 +99,9 @@ def _history(frame, days=45):
 	]
 
 
-def _module_forecasts(data_end, future_dates, wx):
+def _module_forecasts(data_end, future_dates, wx, module_data):
 	out = {}
-	for key, (label, df, unit) in panel.module_daily().items():
+	for key, (label, df, unit) in module_data.items():
 		if len(df) < 20:
 			out[key] = {"label": label, "status": "insufficient", "note": f"Only {int(len(df))} days with activity in history — not enough to forecast."}
 			continue
@@ -127,10 +127,10 @@ def _module_forecasts(data_end, future_dates, wx):
 	return out
 
 
-def _monthly_forecasts(today):
+def _monthly_forecasts(today, monthly_data):
 	out = {}
 	months = [(pd.Timestamp(today.replace(day=1)) + pd.DateOffset(months=i)) for i in range(0, 3)]
-	for key, (label, df) in panel.monthly_modules().items():
+	for key, (label, df) in monthly_data.items():
 		if len(df) < 3:
 			out[key] = {"label": label, "status": "insufficient", "note": "Fewer than 3 months of history."}
 			continue
@@ -150,8 +150,11 @@ def run():
 	frappe.flags.in_forecast = True
 	wx_raw = weather.refresh()
 	wx = weather.load()
+	# Read everything from the database up front: modelling takes minutes and MariaDB may close the idle connection.
 	att = panel.attendance_daily()
 	hc_map = panel.active_headcount()
+	module_data = panel.module_daily()
+	monthly_data = panel.monthly_modules()
 	hc_total = sum(hc_map.values())
 
 	tot = _scope_frame(att, SCOPE_ALL)
@@ -208,8 +211,8 @@ def run():
 				"history": _history(s["frame"])}
 			for name, s in scopes.items()
 		},
-		"modules": _module_forecasts(data_end, future, wx),
-		"monthly": _monthly_forecasts(date.today()),
+		"modules": _module_forecasts(data_end, future, wx, module_data),
+		"monthly": _monthly_forecasts(date.today(), monthly_data),
 		"notes": ([
 			"Attendance is only marked through %s (%d days ago) — days after that are forecast, not actual. Mark/sync recent attendance to improve accuracy."
 			% (data_end.strftime("%Y-%m-%d"), (today - data_end).days)
