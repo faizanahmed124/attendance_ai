@@ -146,6 +146,15 @@ def _monthly_forecasts(today, monthly_data):
 	return out
 
 
+def _keep_db_usable():
+	"""Modelling can outlast MariaDB's wait_timeout (60s on some servers). Re-open the connection so the
+	caller's final commit/close (bench execute, RQ worker) does not fail with 'server has gone away'."""
+	try:
+		frappe.db.sql("select 1")
+	except Exception:
+		frappe.db.connect()
+
+
 def run():
 	frappe.flags.in_forecast = True
 	wx_raw = weather.refresh()
@@ -224,4 +233,5 @@ def run():
 	}
 	with open(out_path(), "w") as f:
 		json.dump(payload, f, default=str)
+	_keep_db_usable()
 	return {"scopes": len(scopes), "data_end": payload["data_end"], "forecast_days": len(future)}
