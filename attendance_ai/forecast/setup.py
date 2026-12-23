@@ -16,6 +16,11 @@ CARDS = [
 	("Forecast: Scheduled Staff", "card_scheduled", "#4f8fd9"),
 	("Forecast: Typical Error (people)", "card_accuracy", "#8e6bbf"),
 ]
+AUDIT_API = "attendance_ai.audit.api."
+AUDIT_CARDS = [
+	("AI Audit: Open Flags (latest day)", "card_open_flags", "#d9534f"),
+	("AI Audit: Records Audited (latest day)", "card_audited_records", "#2e8b57"),
+]
 
 
 def _read(name):
@@ -40,9 +45,9 @@ def _upsert(doctype, name, values, children=None):
 
 
 def install():
-	for label, method, color in CARDS:
+	for label, method, color in CARDS + AUDIT_CARDS:
 		_upsert("Number Card", label, {
-			"label": label, "type": "Custom", "method": API + method, "is_public": 1,
+			"label": label, "type": "Custom", "method": (AUDIT_API if (label, method, color) in AUDIT_CARDS else API) + method, "is_public": 1,
 			"color": color, "show_percentage_stats": 0,
 		})
 
@@ -55,8 +60,15 @@ def install():
 
 	content = [hdr("Attendance Forecast — Lahore weather based", 1)]
 	content += [{"id": f"n{i}", "type": "number_card", "data": {"number_card_name": c[0], "col": 4}} for i, c in enumerate(CARDS)]
-	content += [{"id": "b1", "type": "custom_block", "data": {"custom_block_name": BLOCK, "col": 12}}, hdr("Source data", 2)]
+	content += [{"id": "b1", "type": "custom_block", "data": {"custom_block_name": BLOCK, "col": 12}}]
+	content += [hdr("Daily AI Attendance Audit (runs 11:00)", 3)]
+	content += [{"id": f"a{i}", "type": "number_card", "data": {"number_card_name": c[0], "col": 4}} for i, c in enumerate(AUDIT_CARDS)]
+	content += [{"id": "as1", "type": "shortcut", "data": {"shortcut_name": "AI Attendance Audit", "col": 3}},
+		{"id": "as2", "type": "shortcut", "data": {"shortcut_name": "AI Attendance Policy", "col": 3}}]
+	content += [hdr("Source data", 2)]
 	shortcuts = [
+		{"label": "AI Attendance Audit", "type": "DocType", "link_to": "AI Attendance Audit", "doc_view": "List"},
+		{"label": "AI Attendance Policy", "type": "DocType", "link_to": "AI Attendance Policy", "doc_view": "List"},
 		{"label": "Attendance", "type": "DocType", "link_to": "Attendance", "doc_view": "List"},
 		{"label": "Employee Checkin", "type": "DocType", "link_to": "Employee Checkin", "doc_view": "List"},
 		{"label": "Leave Application", "type": "DocType", "link_to": "Leave Application", "doc_view": "List"},
@@ -70,7 +82,7 @@ def install():
 	}, {
 		"roles": [{"role": r} for r in ROLES],
 		"shortcuts": shortcuts,
-		"number_cards": [{"number_card_name": c[0], "label": c[0]} for c in CARDS],
+		"number_cards": [{"number_card_name": c[0], "label": c[0]} for c in CARDS + AUDIT_CARDS],
 		"custom_blocks": [{"custom_block_name": BLOCK, "label": BLOCK}],
 	})
 	frappe.db.commit()

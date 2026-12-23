@@ -1,0 +1,164 @@
+{
+ "doctype": "DocType",
+ "module": "Attendance Ai",
+ "engine": "InnoDB",
+ "actions": [],
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "name": "AI Attendance Audit",
+ "autoname": "format:AUD-{audit_date}",
+ "naming_rule": "Expression",
+ "track_changes": 1,
+ "title_field": "audit_date",
+ "fields": [
+  {
+   "fieldname": "audit_date",
+   "label": "Audit Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "result",
+   "label": "Result",
+   "fieldtype": "Select",
+   "options": "Running\nAll Clear\nFlags Found\nFailed",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "records_audited",
+   "label": "Attendance Records Audited",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "policies_checked",
+   "label": "Policies Checked",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "flags_total",
+   "label": "Total Flags",
+   "fieldtype": "Int",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sb1",
+   "label": "Breakdown",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "high_flags",
+   "label": "High Severity",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent1_flags",
+   "label": "Policy Auditor Flags",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent2_flags",
+   "label": "Anomaly Detector Flags",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "run_started",
+   "label": "Run Started",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "run_finished",
+   "label": "Run Finished",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb2",
+   "label": "Summary",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "summary",
+   "label": "Agent Report",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb3",
+   "label": "Flags",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "issues",
+   "label": "Issues",
+   "fieldtype": "Table",
+   "options": "AI Attendance Flag"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "field_order": [
+  "audit_date",
+  "result",
+  "cb1",
+  "records_audited",
+  "policies_checked",
+  "flags_total",
+  "sb1",
+  "high_flags",
+  "agent1_flags",
+  "agent2_flags",
+  "cb2",
+  "run_started",
+  "run_finished",
+  "sb2",
+  "summary",
+  "sb3",
+  "issues"
+ ]
+}

@@ -252,7 +252,9 @@ app_license = "mit"
 scheduler_events = {
 	"cron": {
 		"30 2 * * *": ["attendance_ai.forecast.api.daily_refresh"],
+		# Daily AI attendance audit of yesterday, after the attendance_custom_logic jobs (last one runs 10:45)
+		"0 11 * * *": ["attendance_ai.audit.director.daily_audit"],
 	}
 }
 
-after_migrate = ["attendance_ai.forecast.setup.install"]
+after_migrate = ["attendance_ai.forecast.setup.install", "attendance_ai.audit.install.install"]

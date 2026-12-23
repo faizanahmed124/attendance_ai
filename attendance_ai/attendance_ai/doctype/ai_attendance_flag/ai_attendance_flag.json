@@ -1,0 +1,129 @@
+{
+ "doctype": "DocType",
+ "module": "Attendance Ai",
+ "engine": "InnoDB",
+ "actions": [],
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "name": "AI Attendance Flag",
+ "istable": 1,
+ "editable_grid": 1,
+ "fields": [
+  {
+   "fieldname": "attendance",
+   "label": "Attendance",
+   "fieldtype": "Link",
+   "options": "Attendance",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "employee",
+   "label": "Employee",
+   "fieldtype": "Link",
+   "options": "Employee",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "label": "Employee Name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "department",
+   "label": "Department",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "attendance_date",
+   "label": "Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "agent",
+   "label": "Agent",
+   "fieldtype": "Select",
+   "options": "Policy Auditor\nAnomaly Detector",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "policy",
+   "label": "Policy",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "issue",
+   "label": "Issue",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "evidence",
+   "label": "Evidence",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "current_status",
+   "label": "Current Status",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "suggested_status",
+   "label": "Suggested Status",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "action_type",
+   "label": "Suggested Fix",
+   "fieldtype": "Select",
+   "options": "Re-evaluate from punches\nSet Absent\nCreate Attendance\nRecalculate duty/overtime\nManual review"
+  },
+  {
+   "fieldname": "score",
+   "label": "Anomaly Score",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "resolution",
+   "label": "Resolution",
+   "fieldtype": "Select",
+   "options": "Open\nFixed\nDismissed",
+   "default": "Open",
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "field_order": [
+  "attendance",
+  "employee",
+  "employee_name",
+  "department",
+  "attendance_date",
+  "agent",
+  "policy",
+  "severity",
+  "issue",
+  "evidence",
+  "current_status",
+  "suggested_status",
+  "action_type",
+  "score",
+  "resolution"
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "doctype": "DocType",
+ "module": "Attendance Ai",
+ "engine": "InnoDB",
+ "actions": [],
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "name": "AI Attendance Policy",
+ "autoname": "field:policy_name",
+ "naming_rule": "By fieldname",
+ "track_changes": 1,
+ "search_fields": "policy_name,category",
+ "title_field": "policy_name",
+ "fields": [
+  {
+   "fieldname": "policy_name",
+   "label": "Policy Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "label": "Enabled",
+   "fieldtype": "Check",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "severity",
+   "label": "Severity",
+   "fieldtype": "Select",
+   "options": "Low\nMedium\nHigh",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rule_type",
+   "label": "Rule Type",
+   "fieldtype": "Select",
+   "options": "Built-in Check\nPlain English / Conditions",
+   "default": "Plain English / Conditions",
+   "reqd": 1
+  },
+  {
+   "fieldname": "builtin_check",
+   "label": "Built-in Check",
+   "fieldtype": "Select",
+   "options": "\nmissing_attendance\nminimum_hours\nsandwich_holiday\nfake_in_time\nwrong_absent_has_punches\npresent_without_punches\nduty_hours_slab\novertime_slab\nduplicate_attendance",
+   "depends_on": "eval:doc.rule_type=='Built-in Check'",
+   "mandatory_depends_on": "eval:doc.rule_type=='Built-in Check'"
+  },
+  {
+   "fieldname": "sb1",
+   "label": "Policy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "policy_text",
+   "label": "Policy (plain English)",
+   "fieldtype": "Text",
+   "description": "Example: If working hours < 4 and allow overtime is 0 then status must be Absent. The Policy Auditor reads this automatically when you save.",
+   "depends_on": "eval:doc.rule_type!='Built-in Check'"
+  },
+  {
+   "fieldname": "parse_status",
+   "label": "Understood?",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "depends_on": "eval:doc.rule_type!='Built-in Check'"
+  },
+  {
+   "fieldname": "sb2",
+   "label": "Rule (filled automatically from the text, or edit it yourself)",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.rule_type!='Built-in Check'"
+  },
+  {
+   "fieldname": "conditions",
+   "label": "IF all of these are true",
+   "fieldtype": "Table",
+   "options": "AI Policy Condition"
+  },
+  {
+   "fieldname": "cb2",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "then_field",
+   "label": "THEN this must be true: Field",
+   "fieldtype": "Select",
+   "options": "working_hours\nstatus\nlate_entry\nearly_exit\ncustom_late_minutes\ncustom_duty_hours\ncustom_overtime\ncustom_less_duty_hour\nshift\ndepartment\nemployment_type\nallow_overtime\ncheckin_count\npunch_span_hours\nis_holiday\nweekday\nhas_in_time\nhas_out_time\nin_hour\nout_hour"
+  },
+  {
+   "fieldname": "then_operator",
+   "label": "Operator",
+   "fieldtype": "Select",
+   "options": "=\n!=\n>\n>=\n<\n<=\nin\nnot in\nis set\nis not set",
+   "default": "="
+  },
+  {
+   "fieldname": "then_value",
+   "label": "Value",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "suggested_status",
+   "label": "If violated, suggest status",
+   "fieldtype": "Select",
+   "options": "\nPresent\nAbsent\nHalf Day\nOn Leave\nHoliday\nWork From Home"
+  },
+  {
+   "fieldname": "sb3",
+   "label": "Last run",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "last_flags",
+   "label": "Flags last run",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_run_on",
+   "label": "Last evaluated on",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "share": 1,
+   "email": 1
+  }
+ ],
+ "field_order": [
+  "policy_name",
+  "enabled",
+  "severity",
+  "category",
+  "cb1",
+  "rule_type",
+  "builtin_check",
+  "sb1",
+  "policy_text",
+  "parse_status",
+  "sb2",
+  "conditions",
+  "cb2",
+  "then_field",
+  "then_operator",
+  "then_value",
+  "suggested_status",
+  "sb3",
+  "last_flags",
+  "last_run_on"
+ ]
+}

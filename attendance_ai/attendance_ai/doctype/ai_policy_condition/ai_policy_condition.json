@@ -1,0 +1,46 @@
+{
+ "doctype": "DocType",
+ "module": "Attendance Ai",
+ "engine": "InnoDB",
+ "actions": [],
+ "links": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "name": "AI Policy Condition",
+ "istable": 1,
+ "editable_grid": 1,
+ "fields": [
+  {
+   "fieldname": "field",
+   "label": "Field",
+   "fieldtype": "Select",
+   "options": "working_hours\nstatus\nlate_entry\nearly_exit\ncustom_late_minutes\ncustom_duty_hours\ncustom_overtime\ncustom_less_duty_hour\nshift\ndepartment\nemployment_type\nallow_overtime\ncheckin_count\npunch_span_hours\nis_holiday\nweekday\nhas_in_time\nhas_out_time\nin_hour\nout_hour",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "operator",
+   "label": "Operator",
+   "fieldtype": "Select",
+   "options": "=\n!=\n>\n>=\n<\n<=\nin\nnot in\nis set\nis not set",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "default": "="
+  },
+  {
+   "fieldname": "value",
+   "label": "Value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "columns": 3,
+   "description": "For 'in': comma separated. Not needed for 'is set'."
+  }
+ ],
+ "field_order": [
+  "field",
+  "operator",
+  "value"
+ ]
+}
