@@ -1,0 +1,96 @@
+{
+ "charts": [
+  {
+   "chart_name": "AI Audit: Flags per Day by Agent",
+   "label": "AI Audit: Flags per Day by Agent"
+  },
+  {
+   "chart_name": "AI Audit: Records Audited per Day",
+   "label": "AI Audit: Records Audited per Day"
+  },
+  {
+   "chart_name": "AI Audit: Flags by Policy",
+   "label": "AI Audit: Flags by Policy"
+  },
+  {
+   "chart_name": "AI Audit: Flags by Severity",
+   "label": "AI Audit: Flags by Severity"
+  },
+  {
+   "chart_name": "AI Audit: Flags by Department (top 10)",
+   "label": "AI Audit: Flags by Department (top 10)"
+  },
+  {
+   "chart_name": "AI Audit: Flags by Resolution",
+   "label": "AI Audit: Flags by Resolution"
+  }
+ ],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AI Attendance Audit \\u2014 daily at 11:00, covers yesterday</b></span>\", \"col\": 12}}, {\"id\": \"n0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"AI Audit: Open Flags (latest day)\", \"col\": 6}}, {\"id\": \"n1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"AI Audit: Records Audited (latest day)\", \"col\": 6}}, {\"id\": \"h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Audit dashboard (last 30 days)</b></span>\", \"col\": 12}}, {\"id\": \"c0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"AI Audit: Flags per Day by Agent\", \"col\": 6}}, {\"id\": \"c1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"AI Audit: Records Audited per Day\", \"col\": 6}}, {\"id\": \"c2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"AI Audit: Flags by Policy\", \"col\": 6}}, {\"id\": \"c3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"AI Audit: Flags by Severity\", \"col\": 6}}, {\"id\": \"c4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"AI Audit: Flags by Department (top 10)\", \"col\": 6}}, {\"id\": \"c5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"AI Audit: Flags by Resolution\", \"col\": 6}}, {\"id\": \"h3\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Audits & policies</b></span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AI Attendance Audit\", \"col\": 3}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AI Attendance Policy\", \"col\": 3}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Policy\", \"col\": 3}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance\", \"col\": 3}}]",
+ "creation": "2026-12-23 13:13:01.789349",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "shield",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "AI Audit Center",
+ "links": [],
+ "modified": "2026-12-23 13:13:01.789349",
+ "modified_by": "Administrator",
+ "module": "Attendance Ai",
+ "name": "AI Audit Center",
+ "number_cards": [
+  {
+   "label": "AI Audit: Open Flags (latest day)",
+   "number_card_name": "AI Audit: Open Flags (latest day)"
+  },
+  {
+   "label": "AI Audit: Records Audited (latest day)",
+   "number_card_name": "AI Audit: Records Audited (latest day)"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "HR User"
+  }
+ ],
+ "sequence_id": 1.6,
+ "shortcuts": [
+  {
+   "doc_view": "List",
+   "label": "AI Attendance Audit",
+   "link_to": "AI Attendance Audit",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "AI Attendance Policy",
+   "link_to": "AI Attendance Policy",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "New Policy",
+   "link_to": "AI Attendance Policy",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "List",
+   "label": "Attendance",
+   "link_to": "Attendance",
+   "type": "DocType"
+  }
+ ],
+ "title": "AI Audit Center"
+}
